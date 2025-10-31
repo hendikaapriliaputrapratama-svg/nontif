@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengucap Ulang Tahun</title>
+    <style>
+        /* CSS Sederhana untuk mempercantik tampilan */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            display: grid;
+            place-items: center;
+            min-height: 90vh;
+            background-color: #f4f7f6;
+            text-align: center;
+        }
+        .container {
+            background: #ffffff;
+            padding: 2rem 3rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #333;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0 20px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-sizing: border-box; /* Agar padding tidak merusak layout */
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            color: white;
+            background-color: #007bff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Tes Notifikasi Ulang Tahun</h1>
+        <p>Masukkan nama yang ingin Anda ucapkan selamat:</p>
+        
+        <input type="text" id="namaInput" placeholder="Contoh: Budi">
+        
+        <button id="tombolNotif">Kirim Ucapan!</button>
+    </div>
+
+    <script>
+        // --- JavaScript Dimulai Di Sini ---
+
+        // 1. Dapatkan elemen tombol dan input dari HTML
+        const tombol = document.getElementById('tombolNotif');
+        const namaInput = document.getElementById('namaInput');
+
+        // 2. Tambahkan 'event listener' ke tombol. Kode di dalamnya akan berjalan saat tombol diklik.
+        tombol.addEventListener('click', () => {
+            // Ambil nama dari input. Jika kosong, gunakan 'Kamu' sebagai default.
+            const nama = namaInput.value || 'Kamu';
+            
+            // Panggil fungsi utama untuk mengirim notifikasi
+            kirimNotifikasi(nama);
+        });
+
+        // 3. Ini adalah fungsi utama untuk menampilkan notifikasi
+        function kirimNotifikasi(nama) {
+            
+            // Langkah A: Cek apakah browser mendukung notifikasi
+            if (!("Notification" in window)) {
+                alert("Browser Anda tidak mendukung notifikasi desktop.");
+                return;
+            }
+
+            // Langkah B: Minta izin kepada pengguna
+            // Ini akan memunculkan pop-up kecil di browser
+            Notification.requestPermission().then(permission => {
+                
+                
+
+                // Langkah C: Cek apakah pengguna mengizinkan
+                if (permission === 'granted') {
+                    // Jika diizinkan, buat notifikasi!
+                    const title = '🎉 Selamat Ulang Tahun! 🎉';
+                    const options = {
+                        body: `Semoga panjang umur dan sehat selalu, ${nama}!`,
+                        // Anda bisa mengganti ikon ini dengan URL gambar lain
+                        icon: 'https://cdn-icons-png.flaticon.com/512/3137/3137571.png' 
+                    };
+
+                    // Ini adalah baris yang memunculkan notifikasi
+                    new Notification(title, options);
+                    
+                    
+
+                } else if (permission === 'denied') {
+                    // Jika pengguna memblokir, beri tahu mereka
+                    alert('Anda telah memblokir notifikasi. Silakan izinkan melalui pengaturan browser Anda.');
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>
